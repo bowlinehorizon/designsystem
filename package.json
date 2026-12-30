@@ -2,9 +2,10 @@
   "name": "@bowlinehorizon/designsystem",
   "version": "0.1.0",
   "description": "Soft Minimal Iris design system for React Native",
-  "private": true,
   "main": "dist/index.js",
+  "react-native": "dist/index.js",
   "types": "dist/index.d.ts",
+  "sideEffects": false,
   "files": [
     "dist"
   ],
@@ -12,9 +13,11 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "test:coverage": "jest --coverage",
     "test:watch": "jest --watch",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "prepack": "npm run build"
   },
   "peerDependencies": {
     "react": ">=18.2.0",
@@ -22,6 +25,8 @@
   },
   "devDependencies": {
     "@react-native/babel-preset": "0.76.5",
+    "@storybook/addon-essentials": "^8.4.7",
+    "@storybook/react": "^8.4.7",
     "@storybook/react-vite": "^8.4.7",
     "@testing-library/react-native": "^12.9.0",
     "@types/jest": "^29.5.14",

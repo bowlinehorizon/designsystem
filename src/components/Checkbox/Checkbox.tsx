@@ -73,8 +73,10 @@ export function Checkbox({
 const styles = StyleSheet.create({
   base: {
     flexDirection: 'row',
+    // Box oben buendig mit dem eigenen (ggf. mehrzeiligen) Label.
+    // Bewusst KEIN alignSelf hier: Die Ausrichtung im Eltern-Layout
+    // (z. B. vertikal zentrieren in einer Zeile) obliegt dem Parent.
     alignItems: 'flex-start',
-    alignSelf: 'flex-start',
     gap: 12,
   },
   box: {

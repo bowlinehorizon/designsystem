@@ -10,6 +10,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import { useTheme } from '../../theme';
+import { inputResetStyle } from './inputReset';
 
 export interface InputProps extends TextInputProps {
   label?: string;
@@ -82,7 +83,9 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
             setFocused(false);
             onBlur?.(event);
           }}
-          style={[theme.typography.body, styles.input, { color: theme.colors.textPrimary }, style]}
+          // inputResetStyle bewusst an erster Stelle: Der plattformspezifische
+          // Reset (web: Browser-Defaults) darf DS- und Nutzer-Styles nie ueberschreiben.
+          style={[inputResetStyle, theme.typography.body, styles.input, { color: theme.colors.textPrimary }, style]}
           {...props}
         />
         {rightIcon ? <View style={styles.icon}>{rightIcon}</View> : null}
